@@ -68,6 +68,7 @@ void InitializeImage(j_decompress_ptr cinfo) {
   m->icc_index_ = 0;
   m->icc_total_ = 0;
   m->icc_profile_.clear();
+  m->marker_list_end_ = nullptr;
   memset(m->dc_huff_lut_, 0, sizeof(m->dc_huff_lut_));
   memset(m->ac_huff_lut_, 0, sizeof(m->ac_huff_lut_));
   // Initialize the values to an invalid symbol so that we can recognize it
