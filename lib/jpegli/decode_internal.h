@@ -73,6 +73,8 @@ struct jpeg_decomp_master {
   jpegli::HuffmanTableEntry dc_huff_lut_[jpegli::kAllHuffLutSize];
   jpegli::HuffmanTableEntry ac_huff_lut_[jpegli::kAllHuffLutSize];
   uint8_t markers_to_save_[32];
+  // The last entry of cinfo->marker_list.
+  jpeg_saved_marker_ptr marker_list_end_;
   jpeg_marker_parser_method app_marker_parsers[16];
   jpeg_marker_parser_method com_marker_parser;
 

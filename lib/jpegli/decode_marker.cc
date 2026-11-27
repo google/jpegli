@@ -467,9 +467,13 @@ void SaveMarker(j_decompress_ptr cinfo, const uint8_t* data, size_t len) {
   saved->data_length = payload_size;
   saved->data = jpegli::Allocate<uint8_t>(cinfo, payload_size, JPOOL_IMAGE);
   memcpy(saved->data, payload, payload_size);
-  jpeg_saved_marker_ptr* tail = &cinfo->marker_list;
-  while (*tail) tail = &(*tail)->next;
-  *tail = saved;
+  jpeg_decomp_master* m = cinfo->master;
+  if (m->marker_list_end_ == nullptr) {
+    cinfo->marker_list = saved;
+  } else {
+    m->marker_list_end_->next = saved;
+  }
+  m->marker_list_end_ = saved;
 }
 
 uint8_t ProcessNextMarker(j_decompress_ptr cinfo, const uint8_t* const data,
