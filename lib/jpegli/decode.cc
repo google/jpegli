@@ -1051,6 +1051,12 @@ void jpegli_new_colormap(j_decompress_ptr cinfo) {
 
 void jpegli_set_output_format(j_decompress_ptr cinfo, JpegliDataType data_type,
                               JpegliEndianness endianness) {
+  if (cinfo->global_state != jpegli::kDecStart &&
+      cinfo->global_state != jpegli::kDecInHeader &&
+      cinfo->global_state != jpegli::kDecHeaderDone) {
+    JPEGLI_ERROR("jpegli_set_output_format: unexpected state %d",
+                 cinfo->global_state);
+  }
   switch (data_type) {
     case JPEGLI_TYPE_UINT8:
     case JPEGLI_TYPE_UINT16:
