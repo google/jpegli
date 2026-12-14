@@ -183,7 +183,8 @@ void ValidateScanScript(j_compress_ptr cinfo) {
     if (si.Ss < 0 || si.Se < si.Ss || si.Se >= DCTSIZE2) {
       JPEGLI_ERROR("Invalid spectral range %d .. %d in scan", si.Ss, si.Se);
     }
-    if (si.Ah < 0 || si.Al < 0 || si.Al > kMaxRefinementBit) {
+    if (si.Ah < 0 || si.Ah > kMaxRefinementBit || si.Al < 0 ||
+        si.Al > kMaxRefinementBit) {
       JPEGLI_ERROR("Invalid refinement bits %d/%d", si.Ah, si.Al);
     }
     if (!cinfo->progressive_mode) {
