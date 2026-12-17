@@ -165,8 +165,8 @@ template <typename T, bool zig_zag_order>
 void ComputeTokensForBlock(const T* block, int last_dc, int dc_ctx, int ac_ctx,
                            Token** tokens_ptr) {
   Token* next_token = *tokens_ptr;
-  coeff_t temp2;
-  coeff_t temp;
+  int temp2;
+  int temp;
   temp = block[0] - last_dc;
   if (temp == 0) {
     *next_token++ = Token(dc_ctx, 0, 0);

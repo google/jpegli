@@ -77,8 +77,8 @@ HWY_EXPORT(ComputeTokensSequential);
 
 void TokenizeProgressiveDC(const coeff_t* coeffs, int context, int Al,
                            coeff_t* last_dc_coeff, Token** next_token) {
-  coeff_t temp2;
-  coeff_t temp;
+  int temp2;
+  int temp;
   temp2 = coeffs[0] >> Al;
   temp = temp2 - *last_dc_coeff;
   *last_dc_coeff = temp2;
@@ -146,8 +146,8 @@ void TokenizeACProgressiveScan(j_compress_ptr cinfo, int scan_index,
         restarts_to_go = restart_interval;
       }
       const coeff_t* block = &blocks[0][bx][0];
-      coeff_t temp2;
-      coeff_t temp;
+      int temp2;
+      int temp;
       int r = 0;
       int num_nzeros = 0;
       int num_future_nzeros = 0;
