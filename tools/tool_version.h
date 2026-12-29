@@ -14,6 +14,9 @@ namespace jpegli_tools {
 // tool version.
 extern const char* kJpegliVersion;
 
+// Prints the library version and build information to stdout.
+void PrintVersion(const char* program_name);
+
 }  // namespace jpegli_tools
 
 #endif  // JPEGLI_TOOLS_TOOL_VERSION_H_

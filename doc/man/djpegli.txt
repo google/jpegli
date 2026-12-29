@@ -24,6 +24,11 @@ produced, with names of the form "'output'-*framenumber*.ext".
 Options
 -------
 
+-V::
+--version::
+    Prints the library version, build identifier, SIMD targets, and compiler,
+    then exits. The preferred CPU-supported target is marked with underscores.
+
 -h::
 --help::
     Displays the options that `djpegli` supports.

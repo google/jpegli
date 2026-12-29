@@ -21,12 +21,16 @@
 #include "tools/cmdline.h"
 #include "tools/file_io.h"
 #include "tools/speed_stats.h"
+#include "tools/tool_version.h"
 
 namespace jpegli_tools {
 namespace {
 
 struct Args {
   void AddCommandLineOptions(CommandLineParser* cmdline) {
+    cmdline->AddOptionFlag(
+        'V', "version", "Print library version and build information and exit.",
+        &version, &SetBooleanTrue);
     std::string output_help("The output can be ");
     output_help.append(jpegli::extras::ListOfEncodeCodecs());
     cmdline->AddPositionalOption("INPUT", /* required = */ true,
@@ -56,6 +60,7 @@ struct Args {
   const char* file_in = nullptr;
   const char* file_out = nullptr;
   bool disable_output = false;
+  bool version = false;
   size_t bitdepth = 8;
   size_t num_reps = 1;
   bool quiet = false;
@@ -94,6 +99,11 @@ int DJpegliMain(int argc, const char* argv[]) {
     // Parse already printed the actual error cause.
     fprintf(stderr, "Use '%s -h' for more information.\n", argv[0]);
     return EXIT_FAILURE;
+  }
+
+  if (args.version) {
+    PrintVersion("djpegli");
+    return EXIT_SUCCESS;
   }
 
   if (cmdline.HelpFlagPassed() || !args.file_in) {

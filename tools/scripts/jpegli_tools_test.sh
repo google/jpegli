@@ -189,6 +189,44 @@ djpeg_test() {
   verify_ssimulacra2 "${infn}" "${outfn}" "${minscore}"
 }
 
+version_test() {
+  local tool="$1"
+  local name="${tool##*/}"
+  local short_version long_version output help
+  local err="${tmpdir}/${name}-version.stderr"
+  local out="${tmpdir}/${name}-version-output"
+  short_version=$("${tool}" -V 2>"${err}")
+  [[ ! -s "${err}" ]]
+  long_version=$("${tool}" --version 2>"${err}")
+  [[ ! -s "${err}" && "${short_version}" == "${long_version}" ]]
+  local pattern="^${name} [0-9]+\.[0-9]+\.[0-9]+ .+ \[[A-Za-z0-9_,]+\] \{[^{}]+\}$"
+  [[ "${short_version}" =~ ${pattern} ]]
+  [[ "${short_version}" != *$'\n'* ]]
+
+  output=$("${tool}" --version "${tmpdir}/missing-input" "${out}" 2>"${err}")
+  [[ "${output}" == "${short_version}" && ! -s "${err}" && ! -e "${out}" ]]
+  output=$("${tool}" --version --help 2>"${err}")
+  [[ "${output}" == "${short_version}" && ! -s "${err}" ]]
+  output=$("${tool}" --quiet --version 2>"${err}")
+  [[ "${output}" == "${short_version}" && ! -s "${err}" ]]
+
+  if "${tool}" --version --unknown-option >"${out}" 2>"${err}"; then
+    return 1
+  fi
+  [[ ! -s "${out}" && -s "${err}" ]]
+  if "${tool}" --version=invalid >"${out}" 2>"${err}"; then
+    return 1
+  fi
+  [[ ! -s "${out}" && -s "${err}" ]]
+  if "${tool}" -- --version >"${out}" 2>"${err}"; then
+    return 1
+  fi
+  [[ ! -s "${out}" && -s "${err}" ]]
+
+  help=$("${tool}" --help)
+  [[ "${help}" == *'-V, --version'* ]]
+}
+
 main() {
   local tmpdir=$(mktemp -d)
   CLEANUP_FILES+=("${tmpdir}")
@@ -205,6 +243,9 @@ main() {
   local gray_in="jxl/flower/flower_small.g.png"
   local ppm_rgb="jxl/flower/flower_small.rgb.depth8.ppm"
   local ppm_gray="jxl/flower/flower_small.g.depth8.pgm"
+
+  version_test "${cjpegli}"
+  version_test "${djpegli}"
 
   cjpegli_test "${rgb_in}" "" 88.5 1.7
   cjpegli_test "${rgb_in}" "-q 80" 84 1.2

@@ -9,6 +9,7 @@ set(JPEGLI_MINOR_VERSION 12)
 set(JPEGLI_PATCH_VERSION 0)
 set(JPEGLI_LIBRARY_VERSION
     "${JPEGLI_MAJOR_VERSION}.${JPEGLI_MINOR_VERSION}.${JPEGLI_PATCH_VERSION}")
+set(JPEGLI_LIBRARY_VERSION "${JPEGLI_LIBRARY_VERSION}" PARENT_SCOPE)
 
 # This is the library API/ABI compatibility version. Changing this value makes
 # the shared library incompatible with previous version. A program linked

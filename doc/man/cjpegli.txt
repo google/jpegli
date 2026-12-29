@@ -31,6 +31,11 @@ cjpegli input.gif output.jpegli
 Options
 -------
 
+-V::
+--version::
+    Prints the library version, build identifier, SIMD targets, and compiler,
+    then exits. The preferred CPU-supported target is marked with underscores.
+
 -h::
 --help::
     Displays the options that `cjpegli` supports. On its own, it will only show
