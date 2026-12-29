@@ -20,6 +20,8 @@ add_library(jpegli_tool STATIC EXCLUDE_FROM_ALL
 # JPEGLI_INTERNAL_FLAGS is set inside lib/
 # target_compile_options(jpegli_tool PUBLIC "${JPEGLI_INTERNAL_FLAGS}")
 target_compile_options(jpegli_tool PRIVATE -DJPEGLI_COMPILER_ID="${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}")
+target_compile_definitions(jpegli_tool PRIVATE
+  JPEGLI_LIBRARY_VERSION="${JPEGLI_LIBRARY_VERSION}")
 target_include_directories(jpegli_tool PUBLIC "${PROJECT_SOURCE_DIR}")
 target_link_libraries(jpegli_tool PUBLIC jpegli_base hwy)
 
