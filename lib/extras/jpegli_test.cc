@@ -152,6 +152,26 @@ TEST(JpegliTest, JpegliGrayscaleDecodeTest) {
             ButteraugliDistance(memory_manager, ppf0, ppf1));
 }
 
+TEST(JpegliTest, EncodeLowBitDepthGrayscalePNG) {
+  if (!CanDecode(Codec::kPNG)) {
+    GTEST_SKIP() << "PNG decoding is disabled";
+  }
+
+  // libpng expands this 4-bit grayscale image to 8-bit samples.
+  PackedPixelFile ppf_in;
+  ASSERT_TRUE(ReadTestImage("external/pngsuite/ct1n0g04.png", &ppf_in));
+  EXPECT_EQ(8u, ppf_in.info.bits_per_sample);
+
+  std::vector<uint8_t> compressed;
+  ASSERT_TRUE(EncodeJpeg(ppf_in, JpegSettings(), nullptr, &compressed));
+  PackedPixelFile ppf_out;
+  JpegDecompressParams dparams;
+  ASSERT_TRUE(DecodeJpeg(compressed, dparams, nullptr, &ppf_out));
+  EXPECT_EQ(ppf_in.info.xsize, ppf_out.info.xsize);
+  EXPECT_EQ(ppf_in.info.ysize, ppf_out.info.ysize);
+  EXPECT_EQ(1u, ppf_out.info.num_color_channels);
+}
+
 TEST(JpegliTest, JpegliXYBEncodeTest) {
   TEST_LIBJPEG_SUPPORT();
   JpegliMemoryManager* memory_manager = jpegli::test::MemoryManager();

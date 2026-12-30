@@ -740,7 +740,12 @@ void SetColorData(PackedPixelFile* ppf, uint8_t color_type, uint8_t bit_depth,
   } else {
     ppf->info.num_color_channels = 1;
     ppf->color_encoding.color_space = JPEGLI_COLOR_SPACE_GRAY;
-    if (sig_bits) ppf->info.bits_per_sample = sig_bits->gray;
+    if (bit_depth < 8) {
+      // png_set_expand scales 1-, 2-, and 4-bit grayscale samples to 0..255.
+      ppf->info.bits_per_sample = 8;
+    } else if (sig_bits) {
+      ppf->info.bits_per_sample = sig_bits->gray;
+    }
   }
   if (alpha_channel_used || has_transparency) {
     ppf->info.alpha_bits = ppf->info.bits_per_sample;
