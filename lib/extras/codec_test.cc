@@ -597,6 +597,32 @@ TEST(CodecTest, TestPNM) {
   ASSERT_TRUE(std::abs(d - -3.141592) < 1E-15);
 }
 
+TEST(CodecTest, GIFAlphaChannel) {
+  if (!CanDecode(Codec::kGIF)) {
+    GTEST_SKIP() << "GIF decoding is disabled";
+  }
+
+  PackedPixelFile ppf;
+  const std::vector<uint8_t> opaque =
+      jpegli::test::ReadTestData("jxl/animation_patches.gif");
+  ASSERT_TRUE(DecodeBytes(Bytes(opaque), ColorHints(), &ppf));
+  EXPECT_EQ(ppf.info.alpha_bits, 0u);
+  ASSERT_FALSE(ppf.frames.empty());
+  for (const PackedFrame& frame : ppf.frames) {
+    EXPECT_TRUE(frame.extra_channels.empty());
+  }
+
+  // Transparency in a later frame requires an alpha channel in every frame.
+  const std::vector<uint8_t> transparent =
+      jpegli::test::ReadTestData("jxl/traffic_light.gif");
+  ASSERT_TRUE(DecodeBytes(Bytes(transparent), ColorHints(), &ppf));
+  EXPECT_EQ(ppf.info.alpha_bits, 8u);
+  ASSERT_GT(ppf.frames.size(), 1u);
+  for (const PackedFrame& frame : ppf.frames) {
+    EXPECT_EQ(frame.extra_channels.size(), 1u);
+  }
+}
+
 TEST(CodecTest, EncodeToPNG) {
   ThreadPool* const pool = nullptr;
 
